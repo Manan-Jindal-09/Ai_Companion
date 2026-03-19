@@ -1,0 +1,255 @@
+.page {
+  min-height: 100%;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 1.5rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  margin-top: 0.35rem;
+  color: var(--text-secondary);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.15rem;
+  border-radius: 1.65rem;
+  border: 1px solid var(--glass-border-soft);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)),
+    var(--glass-panel);
+  box-shadow: var(--shadow-float);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--text-primary);
+}
+
+.sectionDesc {
+  margin-top: -0.45rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.personalityGrid,
+.voiceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.85rem;
+}
+
+.personalityCard,
+.voiceCard,
+.customVoiceBox,
+.toggleRow,
+.themeBtn {
+  border-radius: 1.2rem;
+  border: 1px solid var(--glass-border-soft);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.personalityCard,
+.voiceCard {
+  padding: 1rem;
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.personalityCard:hover,
+.voiceCard:hover,
+.themeBtn:hover {
+  transform: translateY(-2px);
+}
+
+.personalityActive,
+.voiceActive,
+.customVoiceActive,
+.themeBtnActive {
+  border-color: rgba(var(--accent-secondary-rgb), 0.32) !important;
+  background: rgba(var(--accent-secondary-rgb), 0.12) !important;
+}
+
+.personalityEmoji {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.28rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-soft);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.personalityLabel,
+.voiceLabel {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.personalityDesc,
+.voiceDesc,
+.toggleDesc,
+.customVoiceHint {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.customVoiceBox {
+  padding: 1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.customVoiceHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.customVoiceBadge {
+  padding: 0.35rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-soft);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.customVoiceInput {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--glass-border-soft);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.customVoiceInput:focus {
+  border-color: rgba(var(--accent-secondary-rgb), 0.34);
+  box-shadow: 0 0 0 4px rgba(var(--accent-secondary-rgb), 0.08);
+}
+
+.toggleList {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.toggleRow {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.toggleLabel {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.toggle {
+  width: 48px;
+  height: 28px;
+  min-width: 48px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-soft);
+  background: rgba(255, 255, 255, 0.06);
+  position: relative;
+  cursor: pointer;
+}
+
+.toggleOn {
+  background: linear-gradient(135deg, #8cf0ff 0%, #b383ff 52%, #ff92dd 100%) !important;
+  border-color: transparent !important;
+}
+
+.toggleThumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.66);
+  transition: transform 0.2s var(--ease-smooth);
+}
+
+.toggleOn .toggleThumb {
+  transform: translateX(20px);
+  background: #fff;
+}
+
+.themeRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.8rem;
+}
+
+.themeBtn {
+  min-height: 3.2rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.errorBox {
+  padding: 0.95rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  background: rgba(248, 113, 113, 0.08);
+  color: #ffb2b2;
+}
+
+.saveRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+}
+
+.savedMsg {
+  color: #98f0ba;
+  font-size: 0.84rem;
+}
+
+.saveBtn {
+  min-width: 9.5rem;
+  min-height: 3.2rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8cf0ff 0%, #b383ff 52%, #ff92dd 100%);
+  color: #07111d;
+  font-family: var(--font-display);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btnSpinner {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  border: 2px solid rgba(7, 17, 29, 0.18);
+  border-top-color: #07111d;
+  animation: spin 0.8s linear infinite;
+}

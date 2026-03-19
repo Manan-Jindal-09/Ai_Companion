@@ -1,0 +1,13 @@
+{
+  "testEnvironment": "node",
+  "testTimeout": 30000,
+  "collectCoverageFrom": [
+    "controllers/**/*.js",
+    "services/**/*.js",
+    "routes/**/*.js",
+    "middleware/**/*.js"
+  ],
+  "coverageThreshold": {
+    "global": { "lines": 60 }
+  }
+}

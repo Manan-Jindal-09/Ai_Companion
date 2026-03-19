@@ -1,0 +1,34 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-full);
+  padding: 6px 12px 6px 8px;
+  box-shadow: var(--shadow-float);
+}
+
+.emoji { font-size: 1rem; line-height: 1; }
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ec, var(--text-secondary));
+  text-transform: capitalize;
+}
+
+.bar {
+  width: 36px;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: var(--ec, var(--accent-primary));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}

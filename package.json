@@ -1,0 +1,21 @@
+{
+  "name": "ai-voice-companion",
+  "version": "1.0.0",
+  "description": "AI Voice Companion – Emotionally Intelligent Personal Assistant",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "build": "cd frontend && npm run build",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test -- --watchAll=false",
+    "test": "npm run test:backend && npm run test:frontend",
+    "setup": "node scripts/setup.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "concurrently": "^8.2.2"
+  }
+}

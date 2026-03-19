@@ -1,0 +1,151 @@
+.scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  --zone-color: 157, 99, 255;
+  --cursor-color: 157, 99, 255;
+  --cursor-x: 50vw;
+  --cursor-y: 50vh;
+  --cursor-opacity: 0;
+  background:
+    radial-gradient(
+      20rem 20rem at var(--cursor-x) var(--cursor-y),
+      rgba(var(--cursor-color), 0.16) 0%,
+      rgba(var(--cursor-color), 0.08) 24%,
+      transparent 56%
+    ),
+    radial-gradient(circle at 50% 20%, rgba(110, 63, 255, 0.08), transparent 22%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.96), rgba(2, 3, 6, 0.98));
+  transition: background 0.08s linear;
+}
+
+.purple { --zone-color: 157, 99, 255; }
+.blue { --zone-color: 76, 152, 255; }
+.cyan { --zone-color: 88, 244, 255; }
+.gold { --zone-color: 245, 191, 87; }
+
+.waveField,
+.particles {
+  position: absolute;
+  inset: 0;
+}
+
+.waveOne,
+.waveTwo,
+.fogLayer {
+  position: absolute;
+  pointer-events: none;
+}
+
+.waveOne,
+.waveTwo {
+  inset: auto;
+  width: 80vw;
+  height: 36vh;
+  left: 10vw;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.28;
+}
+
+.waveOne {
+  top: -8vh;
+  background: radial-gradient(circle, rgba(var(--zone-color), 0.12), transparent 68%);
+  animation: driftOne 18s ease-in-out infinite;
+}
+
+.waveTwo {
+  bottom: -14vh;
+  background: radial-gradient(circle, rgba(61, 171, 255, 0.08), transparent 70%);
+  animation: driftTwo 20s ease-in-out infinite;
+}
+
+.fogLayer {
+  inset: -20% -10%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.016), transparent 20%),
+    radial-gradient(circle at 70% 60%, rgba(var(--zone-color), 0.04), transparent 24%);
+  filter: blur(80px);
+  animation: fogShift 18s ease-in-out infinite;
+}
+
+.particles {
+  mix-blend-mode: screen;
+}
+
+.particle {
+  position: absolute;
+  bottom: -8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.36), rgba(var(--zone-color), 0.08) 58%, transparent 72%);
+  animation-name: particleRise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.cursorAura {
+  position: absolute;
+  inset: 0;
+  opacity: var(--cursor-opacity);
+  background:
+    radial-gradient(
+      12rem 12rem at var(--cursor-x) var(--cursor-y),
+      rgba(var(--cursor-color), 0.22) 0%,
+      rgba(var(--cursor-color), 0.08) 28%,
+      transparent 60%
+    ),
+    radial-gradient(
+      4.5rem 4.5rem at var(--cursor-x) var(--cursor-y),
+      rgba(var(--cursor-color), 0.12) 0%,
+      transparent 70%
+    );
+  transition: opacity 0.08s linear;
+  mix-blend-mode: screen;
+}
+
+.ripple {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--ripple-color), 0.7);
+  box-shadow: 0 0 28px rgba(var(--ripple-color), 0.34);
+  animation: rippleBurst 0.85s ease-out forwards;
+}
+
+@keyframes driftOne {
+  0%, 100% { transform: translate3d(-6%, 0, 0) scale(1); }
+  50% { transform: translate3d(6%, 10%, 0) scale(1.08); }
+}
+
+@keyframes driftTwo {
+  0%, 100% { transform: translate3d(8%, -4%, 0) scale(1); }
+  50% { transform: translate3d(-10%, 6%, 0) scale(1.12); }
+}
+
+@keyframes fogShift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-3%, 4%, 0); }
+}
+
+@keyframes particleRise {
+  0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+  12% { opacity: 0.55; }
+  100% { transform: translate3d(30px, -120vh, 0) scale(1.2); opacity: 0; }
+}
+
+@keyframes rippleBurst {
+  0% { transform: scale(0.7); opacity: 0.86; }
+  100% { transform: scale(18); opacity: 0; }
+}
+
+@media (max-width: 900px) {
+  .cursorAura,
+  .ripple {
+    display: none;
+  }
+}

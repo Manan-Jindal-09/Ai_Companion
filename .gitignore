@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment files (NEVER commit these)
+.env
+**/.env
+!**/.env.example
+
+# Build outputs
+frontend/build/
+frontend/dist/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+.codex-dev.log
+backend/backend-dev.log
+test-results/
+
+# Uploads (user data)
+backend/uploads/audio/
+backend/uploads/voice/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Test coverage
+coverage/
+**/coverage/
+
+# Docker volumes
+.docker/
+
+# Misc
+*.pem
+*.key
