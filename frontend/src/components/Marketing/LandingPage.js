@@ -23,9 +23,9 @@ const featureCards = [
 ];
 
 const testimonials = [
-  { quote: 'It feels serene, premium, and deeply human. Like having a beautifully designed emotional OS.', name: 'Aarav', role: 'Student beta user' },
-  { quote: 'The memory layer makes the companion feel present. The UI feels closer to a product launch film than a typical dashboard.', name: 'Nina', role: 'Designer' },
-  { quote: 'It turns reflection into something you actually want to come back to. Calm, polished, and unexpectedly personal.', name: 'Marcus', role: 'Founder' },
+  { quote: 'It feels serene, premium, and deeply human. Like having a beautifully designed emotional OS.' },
+  { quote: 'The memory layer makes the companion feel present. The UI feels closer to a product launch film than a typical dashboard.' },
+  { quote: 'It turns reflection into something you actually want to come back to. Calm, polished, and unexpectedly personal.' },
 ];
 
 const stepItems = [
@@ -201,7 +201,7 @@ export default function LandingPage() {
         <div className={styles.testimonialGrid}>
           {testimonials.map((item, index) => (
             <motion.blockquote
-              key={item.name}
+              key={item.quote}
               className={styles.testimonialCard}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -209,10 +209,6 @@ export default function LandingPage() {
               transition={{ duration: 0.52, delay: index * 0.08 }}
             >
               <p>"{item.quote}"</p>
-              <footer>
-                <strong>{item.name}</strong>
-                <span>{item.role}</span>
-              </footer>
             </motion.blockquote>
           ))}
         </div>
