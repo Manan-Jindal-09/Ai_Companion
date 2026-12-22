@@ -8,10 +8,10 @@
 
 | Feature | Description |
 |---|---|
-| 🎙 **Voice Input** | Record audio → Whisper STT → instant transcription |
-| 🔊 **Voice Output** | AI text → OpenAI TTS → natural human-like speech |
+| 🎙 **Voice Input** | Record audio → Whisper (or Gemini) speech-to-text → instant transcription |
+| 🔊 **Voice Output** | AI text → OpenAI, ElevenLabs or Gemini TTS → natural human-like speech |
 | 🧠 **Long-term Memory** | Semantic vector search recalls relevant facts from past chats |
-| ❤️ **Emotion Detection** | GPT-powered analysis adjusts Aria's tone in real-time |
+| ❤️ **Emotion Detection** | LLM analysis (Gemini or Llama 3.3 on Groq) adjusts Aria's tone in real-time |
 | 💬 **Streaming Chat** | SSE-based token streaming for instant, fluid responses |
 | 📊 **Mood Dashboard** | Charts of your emotional patterns and conversation trends |
 | 🔐 **Auth** | JWT-secured accounts with per-user preferences |
@@ -32,23 +32,24 @@
 │                    BACKEND (Express.js)                         │
 │                                                                 │
 │  /api/auth    → JWT auth, preferences                          │
-│  /api/chat    → GPT conversation, SSE streaming                │
+│  /api/chat    → LLM conversation, SSE streaming                │
 │  /api/voice   → Whisper transcribe, TTS synthesize             │
 │  /api/emotion → Real-time emotion analysis                     │
 │  /api/memory  → Semantic memory CRUD + search                  │
 │  /api/dashboard → Mood analytics                               │
 │                                                                 │
 │  Services:                                                      │
-│  openaiService  ─── GPT-4 · Whisper · TTS · Embeddings        │
+│  aiService      ─── Gemini · Groq · Whisper · TTS · Embeddings │
 │  memoryService  ─── Cosine similarity semantic search          │
 └──────┬───────────────────────────┬────────────────────────────-─┘
        │                           │
 ┌──────▼──────┐          ┌─────────▼──────────────────────────────┐
-│  MongoDB    │          │         OpenAI APIs                    │
-│  Users      │          │  GPT-4-turbo   (chat)                  │
-│  Conversations          │  whisper-1     (STT)                  │
-│  Messages   │          │  tts-1         (TTS)                   │
-│  Memories   │          │  embeddings-3  (vector search)         │
+│  MongoDB    │          │         AI APIs                        │
+│  Users      │          │  gemini-2.5-flash       (chat)         │
+│  Conversations         │  llama-3.3-70b on Groq  (fallback)     │
+│  Messages   │          │  whisper-1 or Gemini    (STT)          │
+│  Memories   │          │  OpenAI/ElevenLabs/Gemini (TTS)        │
+│             │          │  gemini-embedding-001 (vector search)  │
 └─────────────┘          └────────────────────────────────────────┘
 ```
 
@@ -58,15 +59,15 @@
 User types/speaks
       │
       ├─ Voice path: MediaRecorder → Blob → POST /voice/transcribe
-      │                                         → Whisper API → text
+      │                                         → Whisper (or Gemini) → text
       │
       ▼
 POST /chat/message  (or /chat/stream for SSE)
       │
-      ├─ 1. Detect emotion (GPT-3.5)
+      ├─ 1. Detect emotion (Gemini or Groq)
       ├─ 2. Semantic memory search (cosine similarity on embeddings)
       ├─ 3. Build system prompt (personality + emotion modifier + memory context)
-      ├─ 4. Call GPT-4-turbo
+      ├─ 4. Call Gemini (falls back to Groq when Gemini hits its limits)
       ├─ 5. Generate TTS audio (optional, async)
       ├─ 6. Persist to MongoDB
       └─ 7. Background: extract + store new memories every 6 messages
@@ -98,7 +99,7 @@ ai-voice-companion/
 │   │   ├── Conversation.js ← Messages + emotion timeline
 │   │   └── Memory.js       ← Vector embeddings store
 │   ├── services/
-│   │   ├── openaiService.js ← GPT, Whisper, TTS, embeddings
+│   │   ├── aiService.js     ← Gemini, Groq, Whisper, TTS, embeddings
 │   │   └── memoryService.js ← Cosine similarity search
 │   ├── controllers/
 │   │   ├── authController.js
@@ -151,7 +152,8 @@ ai-voice-companion/
 
 - **Node.js 18+** — [download](https://nodejs.org)
 - **MongoDB** — local install or [MongoDB Atlas](https://www.mongodb.com/atlas) (free tier)
-- **OpenAI API key** — [platform.openai.com](https://platform.openai.com/api-keys)
+- **Gemini API key** — [aistudio.google.com](https://aistudio.google.com/apikey), or a **Groq API key** — [console.groq.com](https://console.groq.com/keys)
+- **OpenAI API key** (optional, for Whisper and OpenAI voices) — [platform.openai.com](https://platform.openai.com/api-keys)
 
 ### 1. Clone & install
 
@@ -172,6 +174,11 @@ Then open **`backend/.env`** and fill in:
 ```env
 MONGO_URI=mongodb://localhost:27017/ai-voice-companion
 JWT_SECRET=your_32_char_random_secret_here
+# Chat: set one of these two keys, or both to get automatic fallback
+AI_PROVIDER=gemini
+GEMINI_API_KEY=...your-key...
+GROQ_API_KEY=...your-key...
+# Optional: Whisper transcription and OpenAI voices
 OPENAI_API_KEY=sk-...your-key...
 ```
 
@@ -198,7 +205,7 @@ This runs both servers concurrently:
 ```bash
 # Copy and fill in your API keys first
 cp backend/.env.example backend/.env
-nano backend/.env          # set OPENAI_API_KEY, JWT_SECRET
+nano backend/.env          # set GEMINI_API_KEY or GROQ_API_KEY, and JWT_SECRET
 
 # Launch everything
 docker-compose up --build
@@ -219,13 +226,19 @@ Services start at:
 |---|---|---|
 | `MONGO_URI` | ✅ | MongoDB connection string |
 | `JWT_SECRET` | ✅ | JWT signing secret (32+ chars) |
-| `OPENAI_API_KEY` | ✅ | OpenAI API key |
+| `AI_PROVIDER` | ✗ | `gemini` or `groq` (if unset: Gemini when its key is set, otherwise Groq) |
+| `GEMINI_API_KEY` | ✅ * | Gemini API key: chat, emotion, memory, embeddings, speech |
+| `GROQ_API_KEY` | ✅ * | Groq API key: main chat provider, or fallback for Gemini |
+| `OPENAI_API_KEY` | ✗ | Enables Whisper transcription and OpenAI voices |
 | `PORT` | ✗ | Server port (default: 5000) |
-| `OPENAI_MODEL` | ✗ | GPT model (default: gpt-4-turbo-preview) |
-| `TTS_VOICE` | ✗ | Voice: nova/alloy/echo/fable/onyx/shimmer |
-| `ENABLE_ELEVENLABS` | ✗ | Use ElevenLabs TTS instead of OpenAI |
+| `GEMINI_MODEL` | ✗ | Gemini chat model (default: gemini-2.5-flash) |
+| `GROQ_MODEL` | ✗ | Groq chat model (default: llama-3.3-70b-versatile) |
+| `OPENAI_TTS_VOICE` | ✗ | OpenAI voice: nova/alloy/echo/fable/onyx/shimmer (default: alloy) |
+| `ENABLE_ELEVENLABS` | ✗ | Allow ElevenLabs voices: custom voice IDs, or when OpenAI speech is unavailable |
 | `ELEVENLABS_API_KEY` | ✗ | ElevenLabs key (if enabled) |
 | `CLIENT_URL` | ✗ | Frontend URL for CORS (default: http://localhost:3000) |
+
+\* At least one of these two keys is required. Voice input needs a Gemini or OpenAI key.
 
 ### Frontend (`frontend/.env`)
 
@@ -296,7 +309,7 @@ npm test
 2. Click the microphone button in the chat input
 3. Allow microphone permissions when prompted
 4. Speak clearly for 2–3 seconds
-5. Click the stop button — Whisper transcribes and fills the text box
+5. Click the stop button — Aria transcribes your speech and fills the text box
 6. Press Enter or click Send
 
 ### Testing TTS Playback
@@ -340,7 +353,7 @@ vercel --prod
 cd backend
 railway init
 railway up
-railway variables set OPENAI_API_KEY=sk-... JWT_SECRET=... MONGO_URI=...
+railway variables set GEMINI_API_KEY=... JWT_SECRET=... MONGO_URI=...
 ```
 
 ---
@@ -354,7 +367,7 @@ railway variables set OPENAI_API_KEY=sk-... JWT_SECRET=... MONGO_URI=...
 | Audio file storage | Move uploads to AWS S3 / Cloudflare R2 |
 | Multiple regions | Deploy backend on Fly.io with global edge |
 | WebSocket upgrades | Replace SSE with Socket.io for bi-directional streaming |
-| LLM costs | Cache common responses, use GPT-3.5 for emotion detection (already done) |
+| LLM costs | Cache common responses, use a smaller model for emotion detection |
 
 ---
 
